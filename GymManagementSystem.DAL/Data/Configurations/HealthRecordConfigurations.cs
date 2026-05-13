@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GymManagementSystem.DAL.Data.Configurations
 {
-    internal class HealthRecordEntityConfigurations : IEntityTypeConfiguration<HealthRecord>
+    internal class HealthRecordConfigurations : IEntityTypeConfiguration<HealthRecord>
     {
         public void Configure(EntityTypeBuilder<HealthRecord> builder)
         {
