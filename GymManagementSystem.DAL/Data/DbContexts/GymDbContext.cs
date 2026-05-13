@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
 
-namespace GymManagementSystem.DAL.DbContexts
+namespace GymManagementSystem.DAL.Data.DbContexts
 {
     public class GymDbContext : DbContext
     {

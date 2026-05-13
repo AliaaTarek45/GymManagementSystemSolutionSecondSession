@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace GymManagementSystem.DAL.Configurations
+namespace GymManagementSystem.DAL.Data.Configurations
 {
     internal class BookingConfigurations : IEntityTypeConfiguration<Booking>
     {
