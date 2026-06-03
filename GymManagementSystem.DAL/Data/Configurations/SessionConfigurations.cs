@@ -1,4 +1,4 @@
-﻿using GymManagementSystem.DAL.Models;
+﻿using GymManagementSystem.DAL.Data.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -13,15 +13,6 @@ namespace GymManagementSystem.DAL.Data.Configurations
                 T.HasCheckConstraint("SessionCapacityConstraint", "Capacity between 1 and 25");
                 T.HasCheckConstraint("SessionEndDateAfterStartDate", "EndDate > StartDate");
             });
-
-            builder.HasOne(X => X.Trainer)
-                .WithMany(X => X.Sessions)
-                .HasForeignKey(X => X.TrainerId);
-
-            builder.HasOne(X => X.Category)
-                .WithMany(X => X.Sessions)
-                .HasForeignKey(X => X.CategoryId);
-
 
         }
     }

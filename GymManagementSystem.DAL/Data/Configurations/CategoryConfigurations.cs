@@ -1,4 +1,4 @@
-﻿using GymManagementSystem.DAL.Models;
+﻿using GymManagementSystem.DAL.Data.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -11,6 +11,9 @@ namespace GymManagementSystem.DAL.Data.Configurations
             builder.Property(X => X.CategoryName)
                 .HasColumnType("varchar")
                 .HasMaxLength(20);
+
+            builder.Property(X => X.CreatedAt)
+               .HasDefaultValueSql("GETDATE()");
 
             builder.HasData(
                              new Category { Id = 1, CategoryName = "Cardio" },

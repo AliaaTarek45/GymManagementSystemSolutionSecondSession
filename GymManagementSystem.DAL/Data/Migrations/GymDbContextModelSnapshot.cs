@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace GymManagementSystem.DAL.Migrations
+namespace GymManagementSystem.DAL.Data.Migrations
 {
     [DbContext(typeof(GymDbContext))]
     partial class GymDbContextModelSnapshot : ModelSnapshot
@@ -22,7 +22,7 @@ namespace GymManagementSystem.DAL.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.Booking", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.Booking", b =>
                 {
                     b.Property<int>("SessionId")
                         .HasColumnType("int");
@@ -34,7 +34,7 @@ namespace GymManagementSystem.DAL.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime2")
                         .HasColumnName("BookingDate")
-                        .HasDefaultValueSql("GETDATE()");
+                        .HasDefaultValueSql("GetDate()");
 
                     b.Property<bool>("IsAttended")
                         .HasColumnType("bit");
@@ -46,10 +46,10 @@ namespace GymManagementSystem.DAL.Migrations
 
                     b.HasIndex("MemberId");
 
-                    b.ToTable("Bookings", (string)null);
+                    b.ToTable("Bookings");
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.Category", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.Category", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -63,14 +63,16 @@ namespace GymManagementSystem.DAL.Migrations
                         .HasColumnType("varchar");
 
                     b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Categories", (string)null);
+                    b.ToTable("Categories");
 
                     b.HasData(
                         new
@@ -105,7 +107,7 @@ namespace GymManagementSystem.DAL.Migrations
                         });
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.HealthRecord", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.HealthRecord", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -142,10 +144,10 @@ namespace GymManagementSystem.DAL.Migrations
                     b.HasIndex("MemberId")
                         .IsUnique();
 
-                    b.ToTable("HealthRecords", (string)null);
+                    b.ToTable("HealthRecords");
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.Member", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.Member", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -181,7 +183,6 @@ namespace GymManagementSystem.DAL.Migrations
                         .HasColumnType("varchar");
 
                     b.Property<string>("Photo")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("UpdatedAt")
@@ -195,7 +196,7 @@ namespace GymManagementSystem.DAL.Migrations
                     b.HasIndex("Phone")
                         .IsUnique();
 
-                    b.ToTable("Members", null, t =>
+                    b.ToTable("Members", t =>
                         {
                             t.HasCheckConstraint("GymUser_EmailCheck", "Email LIKE '_%@_%._%'");
 
@@ -203,7 +204,7 @@ namespace GymManagementSystem.DAL.Migrations
                         });
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.Membership", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.MemberShip", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -235,10 +236,10 @@ namespace GymManagementSystem.DAL.Migrations
 
                     b.HasIndex("PlanId");
 
-                    b.ToTable("Memberships", (string)null);
+                    b.ToTable("MemberShips");
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.Plan", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.Plan", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -276,13 +277,13 @@ namespace GymManagementSystem.DAL.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Plans", null, t =>
+                    b.ToTable("Plans", t =>
                         {
                             t.HasCheckConstraint("PlanDurationCheck", "DurationDays Between 1 and 365");
                         });
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.Session", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.Session", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -321,7 +322,7 @@ namespace GymManagementSystem.DAL.Migrations
 
                     b.HasIndex("TrainerId");
 
-                    b.ToTable("Sessions", null, t =>
+                    b.ToTable("Sessions", t =>
                         {
                             t.HasCheckConstraint("SessionCapacityConstraint", "Capacity between 1 and 25");
 
@@ -329,7 +330,7 @@ namespace GymManagementSystem.DAL.Migrations
                         });
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.Trainer", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.Trainer", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -378,7 +379,7 @@ namespace GymManagementSystem.DAL.Migrations
                     b.HasIndex("Phone")
                         .IsUnique();
 
-                    b.ToTable("Trainers", null, t =>
+                    b.ToTable("Trainers", t =>
                         {
                             t.HasCheckConstraint("GymUser_EmailCheck", "Email LIKE '_%@_%._%'")
                                 .HasName("GymUser_EmailCheck1");
@@ -388,15 +389,15 @@ namespace GymManagementSystem.DAL.Migrations
                         });
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.Booking", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.Booking", b =>
                 {
-                    b.HasOne("GymManagementSystem.DAL.Models.Member", "Member")
+                    b.HasOne("GymManagementSystem.DAL.Data.Models.Member", "Member")
                         .WithMany("MemberSessions")
                         .HasForeignKey("MemberId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("GymManagementSystem.DAL.Models.Session", "Session")
+                    b.HasOne("GymManagementSystem.DAL.Data.Models.Session", "Session")
                         .WithMany("SessionMembers")
                         .HasForeignKey("SessionId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -407,20 +408,20 @@ namespace GymManagementSystem.DAL.Migrations
                     b.Navigation("Session");
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.HealthRecord", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.HealthRecord", b =>
                 {
-                    b.HasOne("GymManagementSystem.DAL.Models.Member", "Member")
+                    b.HasOne("GymManagementSystem.DAL.Data.Models.Member", "Member")
                         .WithOne("HealthRecord")
-                        .HasForeignKey("GymManagementSystem.DAL.Models.HealthRecord", "MemberId")
+                        .HasForeignKey("GymManagementSystem.DAL.Data.Models.HealthRecord", "MemberId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Member");
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.Member", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.Member", b =>
                 {
-                    b.OwnsOne("GymManagementSystem.DAL.Models.Address", "Address", b1 =>
+                    b.OwnsOne("GymManagementSystem.DAL.Data.Models.Address", "Address", b1 =>
                         {
                             b1.Property<int>("MemberId")
                                 .HasColumnType("int");
@@ -443,7 +444,7 @@ namespace GymManagementSystem.DAL.Migrations
 
                             b1.HasKey("MemberId");
 
-                            b1.ToTable("Members", (string)null);
+                            b1.ToTable("Members");
 
                             b1.WithOwner()
                                 .HasForeignKey("MemberId");
@@ -453,18 +454,18 @@ namespace GymManagementSystem.DAL.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.Membership", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.MemberShip", b =>
                 {
-                    b.HasOne("GymManagementSystem.DAL.Models.Member", "Member")
-                        .WithMany("MemberPlans")
+                    b.HasOne("GymManagementSystem.DAL.Data.Models.Member", "Member")
+                        .WithMany("MemberShips")
                         .HasForeignKey("MemberId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("GymManagementSystem.DAL.Models.Plan", "Plan")
+                    b.HasOne("GymManagementSystem.DAL.Data.Models.Plan", "Plan")
                         .WithMany("PlanMembers")
                         .HasForeignKey("PlanId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Member");
@@ -472,15 +473,15 @@ namespace GymManagementSystem.DAL.Migrations
                     b.Navigation("Plan");
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.Session", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.Session", b =>
                 {
-                    b.HasOne("GymManagementSystem.DAL.Models.Category", "Category")
+                    b.HasOne("GymManagementSystem.DAL.Data.Models.Category", "Category")
                         .WithMany("Sessions")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("GymManagementSystem.DAL.Models.Trainer", "Trainer")
+                    b.HasOne("GymManagementSystem.DAL.Data.Models.Trainer", "Trainer")
                         .WithMany("Sessions")
                         .HasForeignKey("TrainerId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -491,9 +492,9 @@ namespace GymManagementSystem.DAL.Migrations
                     b.Navigation("Trainer");
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.Trainer", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.Trainer", b =>
                 {
-                    b.OwnsOne("GymManagementSystem.DAL.Models.Address", "Address", b1 =>
+                    b.OwnsOne("GymManagementSystem.DAL.Data.Models.Address", "Address", b1 =>
                         {
                             b1.Property<int>("TrainerId")
                                 .HasColumnType("int");
@@ -516,7 +517,7 @@ namespace GymManagementSystem.DAL.Migrations
 
                             b1.HasKey("TrainerId");
 
-                            b1.ToTable("Trainers", (string)null);
+                            b1.ToTable("Trainers");
 
                             b1.WithOwner()
                                 .HasForeignKey("TrainerId");
@@ -526,32 +527,32 @@ namespace GymManagementSystem.DAL.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.Category", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.Category", b =>
                 {
                     b.Navigation("Sessions");
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.Member", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.Member", b =>
                 {
                     b.Navigation("HealthRecord")
                         .IsRequired();
 
-                    b.Navigation("MemberPlans");
-
                     b.Navigation("MemberSessions");
+
+                    b.Navigation("MemberShips");
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.Plan", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.Plan", b =>
                 {
                     b.Navigation("PlanMembers");
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.Session", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.Session", b =>
                 {
                     b.Navigation("SessionMembers");
                 });
 
-            modelBuilder.Entity("GymManagementSystem.DAL.Models.Trainer", b =>
+            modelBuilder.Entity("GymManagementSystem.DAL.Data.Models.Trainer", b =>
                 {
                     b.Navigation("Sessions");
                 });
